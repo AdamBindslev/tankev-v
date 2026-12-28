@@ -2,7 +2,7 @@ const CACHE_NAME = 'tankevaev-v1';
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(['/', '/index.html', '/icon.svg', '/manifest.json']))
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(['./', './index.html', './icon.svg', './manifest.json']))
   );
   self.skipWaiting();
 });

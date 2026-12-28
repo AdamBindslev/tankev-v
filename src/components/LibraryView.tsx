@@ -101,7 +101,7 @@ export const LibraryView: React.FC<LibraryViewProps> = ({
         <div className="library-hero">
           <div>
             <div style={{ display: 'inline-flex', alignItems: 'center', gap: 9, marginBottom: 10 }}>
-              <img src="/icon.svg" alt="" style={{ width: 32, height: 32 }} />
+              <img src="./icon.svg" alt="" style={{ width: 32, height: 32 }} />
               <span style={{ fontFamily: 'var(--font-display)', fontSize: 18, fontWeight: 600 }}>
                 Tankevæv
               </span>
