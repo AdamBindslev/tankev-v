@@ -202,9 +202,17 @@ export const MapWizardModal: React.FC<MapWizardModalProps> = ({
 
           {step === 2 && (
             <>
-              <p style={{ margin: 0, color: 'var(--ink-secondary)', fontSize: 14, lineHeight: 1.5 }}>
-                Vælg <strong>3–6 hovedgrene</strong>. Hver hovedgren får sin egen faste jordfarve, så farven fungerer som rumligt hukommelsesanker.
+              <p style={{ margin: 0, color: 'var(--ink-secondary)', fontSize: 14, lineHeight: 1.55 }}>
+                <strong>Hovedgrene</strong> er de 3–6 overordnede kategorier eller synsvinkler, som dit emne naturligt falder i — lidt som kapitlerne i en bog.
               </p>
+              <div className="helper-note">
+                <div>
+                  Hver hovedgren får sin egen faste farve, så du hurtigt kan se, hvilken del af kortet en idé hører til.
+                </div>
+                <div className="helper-note-example">
+                  Eks.: Planlægger du en rejse, kunne hovedgrenene være <em>Destination</em>, <em>Budget</em>, <em>Pakkeliste</em> og <em>Oplevelser</em>.
+                </div>
+              </div>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
                 {branches.map((br, idx) => (
                   <div
@@ -274,9 +282,17 @@ export const MapWizardModal: React.FC<MapWizardModalProps> = ({
 
           {step === 3 && (
             <>
-              <p style={{ margin: 0, color: 'var(--ink-secondary)', fontSize: 14, lineHeight: 1.5 }}>
-                Tilføj 1–3 korte nøgleord per hovedgren (adskilt med komma). Hold teksten kort for ikke at overbelaste arbejdshukommelsen.
+              <p style={{ margin: 0, color: 'var(--ink-secondary)', fontSize: 14, lineHeight: 1.55 }}>
+                <strong>Nøgleord</strong> bliver de første små idé-bobler (associationer), der vokser ud fra hver hovedgren. Adskil dem med komma.
               </p>
+              <div className="helper-note">
+                <div>
+                  Brug 1–3 korte ord i stedet for lange sætninger — det giver hurtigere overblik og gør det let senere at forbinde dem på tværs, tilføje noter eller ændre dem til <strong>begreber</strong> og <strong>påstande</strong>.
+                </div>
+                <div className="helper-note-example">
+                  Eks.: Under <em>Budget</em> → <em>fly, hotel, mad</em>.
+                </div>
+              </div>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
                 {branches.map((br) => (
                   <div key={br.id} className="field-group">

@@ -109,6 +109,7 @@ export interface ConnectionMeta {
   shortLabel: string;
   description: string;
   whenToUse: string;
+  example: string;
   defaultLabel: string;
   suggestions: string[];
   dash?: string;

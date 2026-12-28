@@ -179,9 +179,13 @@ export const NodeInspector: React.FC<NodeInspectorProps> = ({
                   onClick={() => onChange({ kind: k })}
                   title={NODE_KIND_META[k].description}
                 >
-                  {k === 'associative' ? 'Assoc.' : k === 'relational' ? 'Begreb' : 'Påstand'}
+                  {NODE_KIND_META[k].shortLabel}
                 </button>
               ))}
+            </div>
+            <div className="helper-note">
+              <div>{NODE_KIND_META[node.kind].description}</div>
+              <div className="helper-note-example">Eks.: {NODE_KIND_META[node.kind].example}</div>
             </div>
           </div>
         )}

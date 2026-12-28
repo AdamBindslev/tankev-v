@@ -21,7 +21,7 @@ import type {
   MapNode,
   MindMapDocument,
 } from '../types';
-import { CONNECTION_META } from '../i18n/da';
+import { CONNECTION_META, NODE_KIND_META } from '../i18n/da';
 import {
   computeGraphMetrics,
   getEdgeCurveData,
@@ -710,6 +710,7 @@ export const MindMapCanvas: React.FC<MindMapCanvasProps> = ({
 
         {legendOpen && (
           <div className="legend-body">
+            <div className="legend-section-label">Forbindelser (linjerne)</div>
             {ALL_TYPES.map((type) => {
               const meta = CONNECTION_META[type];
               const isHidden = hiddenTypes.has(type);
@@ -719,7 +720,7 @@ export const MindMapCanvas: React.FC<MindMapCanvasProps> = ({
                   type="button"
                   className={`legend-item ${isHidden ? 'is-dimmed' : ''}`}
                   onClick={() => toggleFilterType(type)}
-                  title={`Klik for at ${isHidden ? 'vise' : 'skjule'} ${meta.label}`}
+                  title={`${meta.whenToUse} Klik for at ${isHidden ? 'vise' : 'skjule'}.`}
                 >
                   <svg className="legend-swatch" viewBox="0 0 36 14">
                     {type === 'association' && (
@@ -756,24 +757,42 @@ export const MindMapCanvas: React.FC<MindMapCanvasProps> = ({
                   </svg>
                   <div style={{ flex: 1, minWidth: 0 }}>
                     <div style={{ fontWeight: 600, fontSize: 12 }}>{meta.shortLabel}</div>
-                    <div
-                      style={{
-                        fontSize: 10.5,
-                        color: 'var(--ink-muted)',
-                        whiteSpace: 'nowrap',
-                        overflow: 'hidden',
-                        textOverflow: 'ellipsis',
-                      }}
-                    >
-                      {meta.defaultLabel ? `"${meta.defaultLabel}"` : 'frie nøgleord'}
+                    <div className="legend-item-desc">
+                      {meta.whenToUse}
                     </div>
                   </div>
-                  <span style={{ color: 'var(--ink-muted)', display: 'inline-flex' }}>
+                  <span style={{ color: 'var(--ink-muted)', display: 'inline-flex', flexShrink: 0 }}>
                     {isHidden ? <EyeOff size={13} /> : <Eye size={13} />}
                   </span>
                 </button>
               );
             })}
+
+            <div className="legend-divider" />
+            <div className="legend-section-label">Nodetyper (kortets former)</div>
+            <div className="legend-node-types">
+              <div className="legend-node-row">
+                <span className="legend-shape legend-shape-assoc" aria-hidden="true" />
+                <div>
+                  <div className="legend-node-title">{NODE_KIND_META.associative.shortLabel}</div>
+                  <div className="legend-item-desc">Frit nøgleord eller løs idé til brainstorming.</div>
+                </div>
+              </div>
+              <div className="legend-node-row">
+                <span className="legend-shape legend-shape-rel" aria-hidden="true" />
+                <div>
+                  <div className="legend-node-title">{NODE_KIND_META.relational.shortLabel}</div>
+                  <div className="legend-item-desc">Afgrænset fagbegreb i en fast boks.</div>
+                </div>
+              </div>
+              <div className="legend-node-row">
+                <span className="legend-shape legend-shape-arg" aria-hidden="true" />
+                <div>
+                  <div className="legend-node-title">{NODE_KIND_META.argument.shortLabel}</div>
+                  <div className="legend-item-desc">Hel sætning, der kan støttes eller modsiges.</div>
+                </div>
+              </div>
+            </div>
           </div>
         )}
       </div>
@@ -871,6 +890,11 @@ export const MindMapCanvas: React.FC<MindMapCanvasProps> = ({
                 </button>
               );
             })}
+          </div>
+
+          <div className="helper-note">
+            <div>{CONNECTION_META[draftType].whenToUse}</div>
+            <div className="helper-note-example">Eks.: {CONNECTION_META[draftType].example}</div>
           </div>
 
           {draftType === 'argument' && (
@@ -984,6 +1008,11 @@ export const MindMapCanvas: React.FC<MindMapCanvasProps> = ({
                 </button>
               );
             })}
+          </div>
+
+          <div className="helper-note">
+            <div>{CONNECTION_META[selectedEdge.type].whenToUse}</div>
+            <div className="helper-note-example">Eks.: {CONNECTION_META[selectedEdge.type].example}</div>
           </div>
 
           {selectedEdge.type === 'argument' && (

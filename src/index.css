@@ -442,13 +442,16 @@ button {
   left: 16px;
   bottom: 16px;
   z-index: 25;
-  width: 268px;
+  width: 304px;
+  max-height: calc(100vh - 140px);
   border-radius: var(--radius-md);
   background: var(--bg-elevated);
   backdrop-filter: blur(12px);
   border: 1px solid var(--border-subtle);
   box-shadow: var(--shadow-sm);
   overflow: hidden;
+  display: flex;
+  flex-direction: column;
   transition: width var(--transition);
 }
 
@@ -471,16 +474,26 @@ button {
 }
 
 .legend-body {
-  padding: 4px 10px 10px;
+  padding: 8px 10px 10px;
   display: flex;
   flex-direction: column;
   gap: 4px;
   border-top: 1px solid var(--border-subtle);
+  overflow-y: auto;
+}
+
+.legend-section-label {
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+  padding: 2px 6px 2px;
 }
 
 .legend-item {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 9px;
   width: 100%;
   text-align: left;
@@ -500,10 +513,85 @@ button {
   opacity: 0.42;
 }
 
+.legend-item-desc {
+  font-size: 11px;
+  line-height: 1.35;
+  color: var(--ink-muted);
+  margin-top: 1px;
+}
+
 .legend-swatch {
   width: 30px;
   height: 12px;
+  margin-top: 3px;
   flex-shrink: 0;
+}
+
+.legend-divider {
+  height: 1px;
+  background: var(--border-subtle);
+  margin: 6px 4px;
+}
+
+.legend-node-types {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 2px 6px 2px;
+}
+
+.legend-node-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+}
+
+.legend-node-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.legend-shape {
+  width: 28px;
+  height: 16px;
+  margin-top: 2px;
+  flex-shrink: 0;
+  display: inline-block;
+  background: var(--bg-surface);
+}
+
+.legend-shape-assoc {
+  border-radius: 999px;
+  background: var(--accent-soft);
+  border: 1.8px solid var(--accent);
+}
+
+.legend-shape-rel {
+  border-radius: 4px;
+  border: 1.8px solid #4F775A;
+}
+
+.legend-shape-arg {
+  border-radius: 5px;
+  border: 1.8px solid var(--border-strong);
+  border-left: 4px solid var(--support-color);
+}
+
+.helper-note {
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-subtle);
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--ink-secondary);
+}
+
+.helper-note-example {
+  margin-top: 4px;
+  font-size: 11.5px;
+  color: var(--ink-muted);
 }
 
 /* 2D Canvas Nodes */
