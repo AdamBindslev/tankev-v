@@ -1,0 +1,18 @@
+{
+  "name": "Tankevæv — Mindmaps, begrebskort & argumentkort",
+  "short_name": "Tankevæv",
+  "description": "Et varmt, organisk værktøj der kombinerer mindmaps, begrebskort og argumentkort i ét samlet system.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F7F2E8",
+  "theme_color": "#B85D3B",
+  "lang": "da",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
